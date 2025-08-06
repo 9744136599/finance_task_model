@@ -1,0 +1,83 @@
+server:
+  servlet:
+    context-path: /FinanceTask
+spring:
+  profiles:
+    active: test
+  servlet:
+    multipart:
+      maxFileSize: 104857600 #100MB
+      maxRequestSize: 104857600 #100MB
+  main:
+    allow-bean-definition-overriding: true
+
+#???????
+mybatis-plus:
+  global-config:
+    id-dtype: 0
+    field-strategy: 0
+    db-config:
+      logic-delete-value: 0
+      logic-not-delete-value: 1
+  mapper-locations: classpath:mapper/*.xml
+
+logging:
+  config: classpath:logback-spring.xml
+  level:
+    com.example.demo.mapper: debug
+mybatis:
+  type-aliases-package: com.example.**.entity
+  mapper-locations: classpath:mapper/*.xml
+
+key:
+  #redis相关
+  redis:
+    # 所有用户的key
+    allUser: userAll
+    departMent: departMentUser
+    # 单个用户的key+工号 举例：userKey+工号
+    user: userKey
+    modelSn: modelSn
+    userQuery: subOrdinateQuery
+    accessToken: accessToken
+    allReleName: sysRoleNames
+  uploadUrl: /base/downLoadFile/
+
+  redisSystemCode: redisSystemCode
+  temporaryKey: temporaryIp
+  #  定期轮换AesKey
+  aesKey: T3lh9/gtqU8akgX8+Y6Wxg==
+
+#qywx:
+#  AgentId: 1000068
+#  Secret: q123WjMrisATmB36tZu_J5J76OscilPGRToeqMsAjPU
+#  CorpID: ww1dbaba6b36cf85be
+#  urlNotice: https://bipt.haers.com:8098
+#  oAuthUrl: https://bipt.haers.com:8098
+
+
+dromara:
+  x-file-storage: #文件存储配置，不使用的情况下可以不写
+    default-platform: minio-1 #默认使用的存储平台
+    thumbnail-suffix: ".min.jpg" #缩略图后缀，例如【.min.jpg】【.png】
+    minio: # MinIO，由于 MinIO SDK 支持 Amazon S3，其它兼容 Amazon S3 协议的存储平台也都可配置在这里
+      - platform: minio-1 # 存储平台标识
+        enable-storage: true  # 启用存储
+        access-key: hHrKpG1sSjyC1e5ZnUtO
+        secret-key: nCacGtbivNLyfsJfD3x99XvWmRgHfBzK0xNPGNLY
+        end-point: http://172.18.0.29:6080
+        bucket-name: scheduled
+        domain:  # 访问域名，注意“/”结尾，例如：http://minio.abc.com/abc/
+        base-path: # 基础路径
+
+shiro:
+  jwt:
+    # 加密秘钥
+    secret: kGgySFGcfQML4ZOvvlE7856YvSCsbjBf
+    # token有效时长，2小时，单位毫秒
+    expire: 7200000
+    header:
+      # 加密算法
+      alg: HS256
+      # token类型
+      typ: JWT

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.haers.finance.mapper.FinanceModelFileMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.haers.finance.entity.FinanceModelFile">
+        <id column="id" property="id" />
+        <result column="finance_id" property="financeId" />
+        <result column="file_name" property="fileName" />
+        <result column="is_del" property="isDel" />
+        <result column="create_time" property="createTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, finance_id, file_name, is_del, create_time
+    </sql>
+
+    <update id="deleteFinanceId">
+        update finance_model_file set is_del=1 where finance_id = #{id}
+    </update>
+</mapper>

@@ -1,0 +1,47 @@
+server:
+  port: 18088
+spring:
+  datasource:
+    dynamic:
+      primary: master
+      strict: false
+      datasource:
+        master:
+          driver-class-name: com.mysql.jdbc.Driver
+          url: jdbc:mysql://172.18.0.29:3306/finance_task?useSSL=false&verifyServerCertificate=false&useUnicode=true&characterEncoding=UTF8&serverTimezone=Asia/Shanghai
+          username: finance
+          password: haers-finance123456
+        hr:
+          url: jdbc:sqlserver://116.62.237.94:1433;databaseName=HRMDB
+          username: haersapp
+          password: haers
+          driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+
+  redis:
+    host: 172.18.0.29
+    port: 6379
+    password: haers@123
+    database: 0
+    connect-timeout: 2000
+    jedis:
+      pool:
+        max-idle: 8
+        min-idle: 2
+        max-active: 20
+        max-wait: 2000ms
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+#qywx:
+#  urlNotice: https://bipt.haers.com:9001
+#  oAuthUrl: https://bipt.haers.com:9001
+
+qywx:
+  AgentId: 1000078
+  Secret: RbCfBJKpfe7-s3oC0BfiDADvldCXdbRjT2af4vnM64A
+  CorpID: ww1dbaba6b36cf85be
+  urlNotice: https://bipt.haers.com:9001
+  oAuthUrl: https://bipt.haers.com:9001

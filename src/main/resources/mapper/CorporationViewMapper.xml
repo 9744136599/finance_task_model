@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.haers.finance.mapper.CorporationViewMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.haers.finance.entity.view.CorporationView">
+        <result column="上级公司编码" property="上级公司编码" />
+        <result column="公司编码" property="公司编码" />
+        <result column="上级公司名称" property="上级公司名称" />
+        <result column="是否生效" property="是否生效" />
+        <result column="公司名称" property="公司名称" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        上级公司编码, 公司编码, 上级公司名称, 是否生效, 公司名称
+    </sql>
+
+</mapper>

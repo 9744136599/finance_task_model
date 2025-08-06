@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.haers.finance.mapper.FinanceUserMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.haers.finance.entity.FinanceUser">
+        <id column="id" property="id"/>
+        <result column="work_code" property="workCode"/>
+        <result column="work_name" property="workName"/>
+        <result column="department_code" property="departmentCode"/>
+        <result column="department_qw_code" property="departmentQwCode"/>
+        <result column="position_name" property="positionName"/>
+        <result column="user_phone" property="userPhone"/>
+        <result column="user_sex" property="userSex"/>
+        <result column="user_email" property="userEmail"/>
+        <result column="is_del" property="isDel"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id
+        , work_code, work_name, department_code, department_qw_code, position_name, user_phone, user_sex, user_email, is_del, create_time, update_time
+    </sql>
+    <select id="selectByWorkCodes" resultType="com.haers.finance.entity.FinanceUser">
+        select *
+        from finance_user
+        where work_code in
+        <foreach collection="workCodes" item="code" open="(" close=")" separator=",">
+            #{code}
+        </foreach>
+    </select>
+
+    <!--    <select id="pageList" resultType="com.haers.finance.entity.FinanceUser">-->
+    <!--        select <include refid="Base_Column_List"/>-->
+    <!--        from is_del=0-->
+    <!--    </select>-->
+
+    <select id="pageList" resultType="com.haers.finance.vo.FinanceUserVo">
+        SELECT fu.work_code AS workCode,
+        fu.work_name AS workName,
+        fu.user_phone AS userPhone,
+        fu.department_code AS departmentCode
+        FROM finance_user AS fu
+        WHERE fu.is_del = 0
+        <if test="null!=query.param and ''!= query.param">
+            AND (
+            fu.work_code LIKE CONCAT( '%', #{query.param}, '%') OR
+            fu.work_name LIKE CONCAT( '%', #{query.param}, '%') OR
+            fu.user_phone LIKE CONCAT( '%', #{query.param}, '%')
+            )
+        </if>
+        GROUP BY fu.id
+        ORDER BY fu.create_time DESC
+        LIMIT #{query.offset}, #{query.pageSize}
+    </select>
+
+    <select id="selectCountNum" resultType="java.lang.Integer">
+        SELECT COUNT(*) AS total
+        FROM finance_user AS fu
+        WHERE fu.is_del = 0
+        <if test="null!=query.param and ''!= query.param">
+            AND (
+            fu.work_code LIKE CONCAT( '%', #{query.param}, '%') OR
+            fu.work_name LIKE CONCAT( '%', #{query.param}, '%') OR
+            fu.user_phone LIKE CONCAT( '%', #{query.param}, '%')
+            )
+        </if>
+    </select>
+
+
+</mapper>

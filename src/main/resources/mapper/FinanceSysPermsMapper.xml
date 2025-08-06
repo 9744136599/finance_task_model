@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.haers.finance.mapper.FinanceSysPermsMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.haers.finance.entity.FinancePermissions">
+        <id column="id" property="id"/>
+        <result column="permissions_name" property="permissionsName"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id
+        , permissions_name
+    </sql>
+
+    <select id="getRoleList" resultType="com.haers.finance.vo.FinanceRoleVo">
+        SELECT fsp.permissions_name AS permissionsName,
+               fsp.permission       AS permission,
+               fsp.resource_type    AS resourceType
+        FROM finance_sys_permissions AS fsp
+                 LEFT JOIN finance_sys_role_permissions AS fsrp ON fsrp.perms_id = fsp.id
+                 LEFT JOIN finance_sys_user_role AS fsur ON fsur.role_id = fsrp.role_id
+        WHERE fsp.is_del = 0
+          AND fsur.is_del = 0
+          AND fsur.user_id = #{id}
+    </select>
+
+    <select id="getRoleSys" resultType="com.haers.finance.vo.LoginRole">
+        SELECT fsr.id as roleId, fsr.role_name as roleName
+        FROM finance_sys_role as fsr
+                 left JOIN finance_sys_user_role as fsur ON fsr.id = fsur.role_id
+        where fsr.is_del = 0
+          and fsur.is_del=0
+          and fsur.user_id = #{id}
+    </select>
+</mapper>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.haers.finance.mapper.DepartmentViewMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.haers.finance.entity.view.DepartmentView">
+        <result column="部门负责人工号" property="部门负责人工号" />
+        <result column="所属公司" property="所属公司" />
+        <result column="是否生效" property="是否生效" />
+        <result column="部门编码" property="部门编码" />
+        <result column="上级部门编码" property="上级部门编码" />
+        <result column="创建日期" property="创建日期" />
+        <result column="部门负责人姓名" property="部门负责人姓名" />
+        <result column="所属公司编码" property="所属公司编码" />
+        <result column="上级部门" property="上级部门" />
+        <result column="部门名称" property="部门名称" />
+        <result column="失效日期" property="失效日期" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        部门负责人工号, 所属公司, 是否生效, 部门编码, 上级部门编码, 创建日期, 部门负责人姓名, 所属公司编码, 上级部门, 部门名称, 失效日期
+    </sql>
+
+</mapper>

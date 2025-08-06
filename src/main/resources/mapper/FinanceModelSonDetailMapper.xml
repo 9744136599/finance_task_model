@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.haers.finance.mapper.FinanceModelSonDetailMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.haers.finance.entity.FinanceModelSonDetail">
+        <result column="id" property="id"/>
+        <result column="model_id" property="modelId"/>
+        <result column="sn" property="sn"/>
+        <result column="manager_name" property="managerName"/>
+        <result column="manager_code" property="managerCode"/>
+        <result column="create_time" property="createTime"/>
+        <result column="actual_time" property="actualTime"/>
+        <result column="actual_type" property="actualType"/>
+        <result column="actual_status" property="actualStatus"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="commit_text" property="commitText"/>
+        <result column="is_del" property="isDel"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        t
+        .
+        id
+        , t.model_id
+        , t.sn
+        , t.manager_name
+        , t.manager_code
+        , t.create_time
+        , t.actual_time
+        , t.actual_type
+        , t.actual_status
+        , t.update_time
+        , t.commit_text
+        , t.is_del
+    </sql>
+
+    <select id="exportModelSonList" resultType="com.haers.finance.vo.poiVo.FinanceModelSonDetailCountPoiVo">
+        SELECT
+        fmsd.sn as sn,fmd.sn as modelSn,fmd.model_name as modelName,fmd.`level` as `leve`,
+        fmd.filling_requirements as fillingRequirements,fmd.time_node as timeNode,
+        fmd.manager_name as userName,fmsd.manager_name as managerName,fmd.remark as remark,
+        fmsd.actual_time as actualTime,fmsd.actual_type as actualType,fmd.upload_requirements as uploadRequirements
+        FROM finance_model_son_detail as fmsd LEFT JOIN finance_model_detail as fmd on fmsd.model_id=fmd.id
+        where 1=1
+        <if test="null!=modelName and modelName!=''">
+            and fmd.model_name=#{modelName}
+        </if>
+        <if test="null!=level">
+            and fmd.`level`=#{level}
+        </if>
+        <if test="null!=sn and '' != sn">
+            and fmd.sn=#{sn}
+        </if>
+        <if test="null!=createTimeStart and createTimeStart !=''">
+            and fmsd.create_time>=#{createTimeStart}
+        </if>
+        <if test="null!=createTimeEnd and createTimeEnd !=''">
+            and fmsd.create_time &gt;=#{createTimeEnd}
+        </if>
+        <if test="null!=executeNamesCode">
+            and fmsd.manager_code in
+            <foreach item="executeNamesCode" index="index" collection="executeNamesCode" open="(" separator=","
+                     close=")">
+                #{executeNamesCode}
+            </foreach>
+        </if>
+        <if test="managerNamesCode!= null">
+            and fmd.manager_code in
+            <foreach item="managerNamesCode" index="index" collection="managerNamesCode" open="(" separator=","
+                     close=")">
+                #{managerNamesCode}
+            </foreach>
+        </if>
+        <if test="null!=workCode and '' != workCode">
+            and fmd.manager_code=#{workCode}
+        </if>
+        order by fmsd.create_time desc
+    </select>
+
+
+    <select id="getTaskSituation" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM finance_model_son_detail AS t LEFT JOIN finance_model_detail AS fmd ON t.model_id = fmd.id
+        WHERE t.is_del=0 AND fmd.active_close=0 AND fmd.is_del=0
+        <if test="query.workCode!= null and query.workCode!= ''">
+            AND (fmd.manager_code = #{query.workCode} OR t.manager_code= #{query.workCode})
+        </if>
+
+        <if test="null!=query.executeCodes">
+            AND t.manager_code in
+            <foreach item="i" index="index" collection="query.executeCodes" open="(" separator="," close=")">
+                #{i}
+            </foreach>
+        </if>
+        <if test="query.managerCodes!= null">
+            AND fmd.manager_code in
+            <foreach item="i" index="index" collection="query.managerCodes" open="(" separator="," close=")">
+                #{i}
+            </foreach>
+        </if>
+        <if test="query.startTime!= null and query.startTime!= ''">
+            AND t.create_time >= CONCAT(#{query.startTime},' 00:00:00')
+        </if>
+        <if test="query.endTime!= null and query.endTime!= ''">
+            AND t.create_time &lt;= CONCAT(#{query.endTime},' 23:59:59')
+        </if>
+    </select>
+
+    <select id="getUnTaskSituation" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM finance_model_son_detail AS t LEFT JOIN finance_model_detail AS fmd ON t.model_id = fmd.id
+        WHERE t.is_del=0 AND fmd.active_close=0 AND fmd.is_del=0 AND t.actual_status=1
+        <if test="query.workCode!= null and query.workCode!= ''">
+            AND (fmd.manager_code = #{query.workCode} OR t.manager_code= #{query.workCode})
+        </if>
+        <if test="null!=query.executeCodes and query.executeCodes.length > 0">
+            AND t.manager_code in
+            <foreach item="i" index="index" collection="query.executeCodes" open="(" separator="," close=")">
+                #{i}
+            </foreach>
+        </if>
+        <if test=" null != query.managerCodes and query.managerCodes.length > 0">
+            AND fmd.manager_code in
+            <foreach item="i" index="index" collection="query.managerCodes" open="(" separator="," close=")">
+                #{i}
+            </foreach>
+        </if>
+        <if test="query.startTime!= null and query.startTime!= ''">
+            AND t.create_time >= CONCAT(#{query.startTime},' 00:00:00')
+        </if>
+        <if test="query.endTime!= null and query.endTime!= ''">
+            AND t.create_time &lt;= CONCAT(#{query.endTime},' 23:59:59')
+        </if>
+    </select>
+
+
+    <select id="pageList" resultType="com.haers.finance.entity.FinanceModelSonDetail">
+        SELECT
+            fmsd.*
+        FROM finance_model_detail as fmd LEFT JOIN finance_model_son_detail as fmsd on fmsd.model_id=fmd.id
+        where 1=1 and fmsd.is_del=0 and fmd.is_del=0
+
+        <if test="query.level!= null and query.level!= ''">
+            AND fmd.level = #{query.level}
+        </if>
+        <if test="query.modelName!= null and query.modelName!= ''">
+            AND fmd.model_name = #{query.modelName}
+        </if>
+        <if test="query.modelSn!= null and query.modelSn!= ''">
+            AND fmd.sn = #{query.modelSn}
+        </if>
+
+        <if test="null!=executeNamesCode and executeNamesCode.length > 0">
+            and fmsd.manager_code in
+            <foreach item="executeNamesCode" index="index" collection="executeNamesCode" open="(" separator=","
+                     close=")">
+                #{executeNamesCode}
+            </foreach>
+        </if>
+        <if test="managerNamesCode!= null and managerNamesCode.length > 0">
+            and fmd.manager_code in
+            <foreach item="managerNamesCode" index="index" collection="managerNamesCode" open="(" separator=","
+                     close=")">
+                #{managerNamesCode}
+            </foreach>
+        </if>
+
+        <if test="query.startTime!= null and query.startTime!= ''">
+            AND fmsd.create_time >= CONCAT(#{query.startTime},' 00:00:00')
+        </if>
+        <if test="query.endTime!= null and query.endTime!= ''">
+            AND fmsd.create_time &lt;= CONCAT(#{query.endTime},' 23:59:59')
+        </if>
+
+        order by fmsd.create_time desc
+    </select>
+
+
+
+</mapper>

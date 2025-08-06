@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.haers.finance.mapper.FinanceModelMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.haers.finance.entity.FinanceModel">
+        <result column="id" property="id"/>
+        <result column="model_name" property="modelName"/>
+        <result column="filling_requirements" property="fillingRequirements"/>
+        <result column="frequency_type" property="frequencyType"/>
+        <result column="time_node" property="timeNode"/>
+        <result column="level" property="level"/>
+        <result column="push_time" property="pushTime"/>
+        <result column="early_warning_month" property="earlyWarningMonth"/>
+        <result column="early_warning" property="earlyWarning"/>
+        <result column="red_warning" property="redWarning"/>
+        <result column="manager_name" property="managerName"/>
+        <result column="manager_code" property="managerCode"/>
+        <result column="upload_requirements" property="uploadRequirements"/>
+        <result column="remark" property="remark"/>
+        <result column="email_type" property="emailType"/>
+        <result column="status" property="status"/>
+        <result column="execute_names" property="executeNames"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="is_del" property="isDel"/>
+        <result column="quarter" property="quarter"/>
+        <result column="push_time_month" property="pushTimeMonth"/>
+    </resultMap>
+
+    <resultMap id="BaseResultMapVo" type="com.haers.finance.vo.FinanceModelPageVO">
+        <result column="id" property="id"/>
+        <result column="model_name" property="modelName"/>
+        <result column="filling_requirements" property="fillingRequirements"/>
+        <result column="frequency_type" property="frequencyType"/>
+        <result column="time_node" property="timeNode"/>
+        <result column="level" property="level"/>
+        <result column="push_time" property="pushTime"/>
+        <result column="early_warning_month" property="earlyWarningMonth"/>
+        <result column="early_warning" property="earlyWarning"/>
+        <result column="red_warning" property="redWarning"/>
+        <result column="manager_name" property="managerName"/>
+        <result column="manager_code" property="managerCode"/>
+        <result column="upload_requirements" property="uploadRequirements"/>
+        <result column="remark" property="remark"/>
+        <result column="email_type" property="emailType"/>
+        <result column="status" property="status"/>
+        <result column="execute_names" property="executeNames"/>
+        <result column="create_time" property="createTime"/>
+        <result column="is_del" property="isDel"/>
+        <result column="quarter" property="quarter"/>
+        <result column="push_time_month" property="pushTimeMonth"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        t
+        .
+        id
+        , t.model_name
+        , t.filling_requirements
+        , t.frequency_type
+        , t.time_node
+        , t.level
+        , t.push_time
+        , t.early_warning_month
+        , t.early_warning
+        , t.red_warning
+        , t.manager_name
+        , t.manager_code
+        , t.upload_requirements
+        , t.remark
+        , t.email_type
+        , t.status
+        , t.execute_names
+        , t.create_time
+        , t.update_time
+        , t.is_del
+        , t.quarter
+        , t.push_time_month
+        , t.file_upload
+    </sql>
+
+
+    <select id="selectPageModel" resultType="com.haers.finance.vo.FinanceModelPageVO">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM finance_model as t
+        left join finance_model_son as fms on t.id=fms.model_id and fms.is_del=0
+        WHERE t.is_del=0 AND fms.is_del=0
+        <if test="query.workCode!= null and query.workCode!= ''">
+            AND t.manager_code = #{query.workCode}
+        </if>
+        <if test="null!=managerNames">
+            and t.manager_code in
+            <foreach item="managerNames" index="index" collection="managerNames" open="(" separator="," close=")">
+                #{managerNames}
+            </foreach>
+        </if>
+        <if test="null!=executeNames">
+            and fms.manager_code in
+            <foreach item="executeNames" index="index" collection="executeNames" open="(" separator="," close=")">
+                #{executeNames}
+            </foreach>
+        </if>
+        <if test="null!=query.modelName and ''!=query.modelName">
+            and t.model_name like CONCAT( '%', #{query.modelName}, '%')
+        </if>
+        <if test="null!=query.frequencyType">
+            and t.frequency_type=#{query.frequencyType}
+        </if>
+        GROUP BY t.id
+        ORDER BY t.create_time DESC
+    </select>
+
+
+    <select id="listMonehAndDay" resultType="com.haers.finance.entity.FinanceModel">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM finance_model as t
+        WHERE
+        t.is_del=0 and t.`status`=0
+        and (
+        ( t.push_time LIKE CONCAT( '%', #{dd}, '%') OR t.push_time = #{month} )
+        OR
+        ((t.push_time LIKE CONCAT( '%', #{dd}, '%') OR t.push_time = #{month}) AND t.quarter=#{num} AND
+        t.push_time_month =1 )
+        OR
+        ((t.push_time LIKE CONCAT( '%', #{dd}, '%') OR t.push_time = #{month}) AND t.quarter=#{numSub} AND
+        t.push_time_month
+        =0 )
+        OR (t.frequency_type=2)
+        )
+    </select>
+
+    <update id="isDelModel">
+        update finance_model set is_del=1 where id not in
+        <foreach item="id" index="index" collection="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+</mapper>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.haers.finance.mapper.FinanceSysUserMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.haers.finance.entity.FinanceSysUser">
+        <id column="id" property="id" />
+        <result column="user_name" property="userName" />
+        <result column="password" property="password" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, user_name, password
+    </sql>
+
+
+    <select id="listRolesByName" resultType="String">
+        SELECT DISTINCT
+            r.role_name
+        FROM
+            sys_user u
+                LEFT JOIN
+            sys_user_role ur ON u.id = ur.user_id
+                LEFT JOIN
+            sys_role r ON ur.role_id = r.id
+        WHERE
+            u.user_name = #{userName}
+    </select>
+
+    <select id="listPermsByName" resultType="String">
+        SELECT DISTINCT
+            p.permissions_name
+        FROM
+            sys_user u
+                LEFT JOIN
+            sys_user_role ur ON u.id = ur.user_id
+                LEFT JOIN
+            sys_role r ON ur.role_id = r.id
+                LEFT JOIN
+            sys_role_perms rp ON r.id = rp.role_id
+                LEFT JOIN
+            sys_perms p ON rp.perms_id = p.id
+        WHERE
+            u.user_name = #{userName}
+    </select>
+
+    <select id="listPermsByRoleName" resultType="com.haers.finance.entity.FinancePermissions">
+        SELECT DISTINCT
+            p.id,
+            p.permissions_name
+        FROM
+            sys_role r
+                LEFT JOIN
+            sys_role_perms rp ON r.id = rp.role_id
+                LEFT JOIN
+            sys_perms p ON rp.perms_id = p.id
+        WHERE
+            r.role_name = #{roleName}
+    </select>
+
+
+    <select id="getUserList" resultType="com.haers.finance.vo.FinanceSysUserVo">
+        SELECT fsu.id as id,fsu.user_name as userName,fsu.nick_name as nickName,fsu.position_name as positionName,fsu.work_coke as workCode ,fsr.role_name as roleName
+        FROM finance_sys_user as fsu
+                 left join finance_sys_user_role as fsur on fsur.user_id = fsu.id
+                 left join finance_sys_role as fsr on fsur.role_id=fsr.id
+        where fsu.is_del=0 and fsr.is_del=0
+        <if test="null!=query.param and query.param!=''">
+            and (
+            fsu.work_coke like CONCAT( '%', #{query.param}, '%') OR
+            fsu.position_name like CONCAT( '%', #{query.param}, '%') OR
+            fsu.nick_name like CONCAT( '%', #{query.param}, '%')
+            )
+        </if>
+        <if test="null!=query.roleName and query.roleName !=''">
+            and fsr.role_name=#{query.roleName}
+        </if>
+        order by fsu.create_time desc
+    </select>
+
+    <select id="getUserList" resultType="com.haers.finance.vo.FinanceSysUserVo">
+        SELECT
+        fsu.id AS id,
+        fsu.user_name AS userName,
+        fsu.nick_name AS nickName,
+        fsu.position_name AS positionName,
+        fsu.work_coke AS workCode,
+        FROM
+        finance_sys_user AS fsu
+        WHERE
+        fsu.is_del = 0 and fsu.work_coke in
+        <foreach item="workCode" index="index" collection="workCode" open="(" separator="," close=")">
+            #{workCode}
+        </foreach>
+    </select>
+
+</mapper>

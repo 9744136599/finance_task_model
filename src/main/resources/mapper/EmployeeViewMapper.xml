@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.haers.finance.mapper.EmployeeViewMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.haers.finance.entity.view.EmployeeView">
+        <result column="民族" property="民族" />
+        <result column="职等" property="职等" />
+        <result column="员工状态编码" property="员工状态编码" />
+        <result column="核决层级编码" property="核决层级编码" />
+        <result column="工号" property="工号" />
+        <result column="直接主管姓名" property="直接主管姓名" />
+        <result column="身份证号" property="身份证号" />
+        <result column="电话" property="电话" />
+        <result column="职等编号" property="职等编号" />
+        <result column="员工ID" property="员工ID" />
+        <result column="政治面貌编码" property="政治面貌编码" />
+        <result column="所属公司" property="所属公司" />
+        <result column="职称" property="职称" />
+        <result column="部门" property="部门" />
+        <result column="核决层级序号" property="核决层级序号" />
+        <result column="计薪方式编码" property="计薪方式编码" />
+        <result column="邮箱" property="邮箱" />
+        <result column="入司日期" property="入司日期" />
+        <result column="成本中心名称" property="成本中心名称" />
+        <result column="最高学位编码" property="最高学位编码" />
+        <result column="出生日期" property="出生日期" />
+        <result column="员工状态" property="员工状态" />
+        <result column="是否是高管" property="是否是高管" />
+        <result column="劳动合同主体" property="劳动合同主体" />
+        <result column="职位编码" property="职位编码" />
+        <result column="实际转正日期" property="实际转正日期" />
+        <result column="第一学历" property="第一学历" />
+        <result column="姓名" property="姓名" />
+        <result column="现住地址" property="现住地址" />
+        <result column="职位" property="职位" />
+        <result column="学历" property="学历" />
+        <result column="公司别" property="公司别" />
+        <result column="第一学历编码" property="第一学历编码" />
+        <result column="运营中心名称" property="运营中心名称" />
+        <result column="预计转正日期" property="预计转正日期" />
+        <result column="部门编码" property="部门编码" />
+        <result column="民族编码" property="民族编码" />
+        <result column="离职日期" property="离职日期" />
+        <result column="核决层级" property="核决层级" />
+        <result column="最后修改日" property="最后修改日" />
+        <result column="计薪方式" property="计薪方式" />
+        <result column="政治面貌" property="政治面貌" />
+        <result column="直接主管工号" property="直接主管工号" />
+        <result column="性别编号" property="性别编号" />
+        <result column="部门全称" property="部门全称" />
+        <result column="公司编码" property="公司编码" />
+        <result column="学历编码" property="学历编码" />
+        <result column="试用期" property="试用期" />
+        <result column="性别" property="性别" />
+        <result column="劳动合同主体编码" property="劳动合同主体编码" />
+        <result column="成本中心编码" property="成本中心编码" />
+        <result column="最高学位" property="最高学位" />
+        <result column="籍贯" property="籍贯" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        民族, 职等, 员工状态编码, 核决层级编码, 工号, 直接主管姓名, 身份证号, 电话, 职等编号, 员工ID, 政治面貌编码, 所属公司, 职称, 部门, 核决层级序号, 计薪方式编码, 邮箱, 入司日期, 成本中心名称, 最高学位编码, 出生日期, 员工状态, 是否是高管, 劳动合同主体, 职位编码, 实际转正日期, 第一学历, 姓名, 现住地址, 职位, 学历, 公司别, 第一学历编码, 运营中心名称, 预计转正日期, 部门编码, 民族编码, 离职日期, 核决层级, 最后修改日, 计薪方式, 政治面貌, 直接主管工号, 性别编号, 部门全称, 公司编码, 学历编码, 试用期, 性别, 劳动合同主体编码, 成本中心编码, 最高学位, 籍贯
+    </sql>
+
+</mapper>
